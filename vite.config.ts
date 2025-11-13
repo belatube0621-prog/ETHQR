@@ -2,15 +2,13 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
 export default defineConfig({
+  root: '.', // ensure Vite treats current directory as root
   plugins: [react()],
   build: {
     outDir: 'dist',
-    sourcemap: false,
     rollupOptions: {
-      input: 'index.html'
-    }
+      input: './index.html',
+    },
   },
-  server: {
-    port: 5173
-  }
 })
+
